@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quản Lý Ghi Chú Cá Nhân – Trần Hoài Phúc (PK04977)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Quản Lý Ghi Chú Cá Nhân</h1>
+      <p class="subtitle">Sinh viên: <strong>Trần Hoài Phúc</strong> | MSSV: <strong>PK04977</strong> | Lớp: <strong>WD22301</strong> | GVHD: <strong>vandtb2</strong></p>
+    </div>
+    <div class="stats" id="statsBar"></div>
+  </header>
+
+  <main class="container">
+    <section class="grid-top">
+      <div class="card">
+        <h2>Tạo ghi chú mới</h2>
+        <form id="noteForm">
+          <div class="form-row">
+            <label for="noteDate">Ngày</label>
+            <input type="date" id="noteDate" required />
+          </div>
+          <div class="form-row">
+            <label for="noteTime">Thời gian</label>
+            <input type="time" id="noteTime" required />
+          </div>
+          <div class="form-row">
+            <label for="noteCategory">Danh mục</label>
+            <select id="noteCategory">
+              <option value="Học tập">Học tập</option>
+              <option value="Lập trình">Lập trình</option>
+              <option value="AI & CNTT">AI &amp; CNTT</option>
+              <option value="Cá nhân">Cá nhân</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="noteContent">Nội dung ghi chú</label>
+            <textarea id="noteContent" rows="3" placeholder="Nhập nội dung ghi chú cá nhân..." required></textarea>
+          </div>
+          <div class="actions">
+            <button type="submit" class="btn primary">+ Lưu ghi chú</button>
+            <button type="button" id="aiAssistBtn" class="btn accent">AI Tóm tắt &amp; Gợi ý</button>
+            <button type="button" id="resetSampleBtn" class="btn ghost">Khôi phục mẫu</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card ai-panel">
+        <h2>Trợ lý AI quản lý ghi chú</h2>
+        <p class="hint">Tự động phân tích nội dung, tóm tắt theo danh mục/ngày và gợi ý thứ tự ưu tiên công việc.</p>
+        <div id="aiOutput" class="ai-output">
+          Nhấn <strong>"AI Tóm tắt &amp; Gợi ý"</strong> để xem phân tích tự động từ danh sách ghi chú cá nhân.
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="toolbar">
+        <h2>Danh sách ghi chú (<span id="visibleCount">0</span>)</h2>
+        <div class="filters">
+          <input type="text" id="searchInput" placeholder="Tìm kiếm nội dung hoặc danh mục..." />
+          <input type="date" id="filterDate" title="Lọc theo ngày" />
+          <button type="button" id="clearFilterBtn" class="btn ghost">Xóa lọc</button>
+        </div>
+      </div>
+      <div id="notesList" class="notes-list"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
